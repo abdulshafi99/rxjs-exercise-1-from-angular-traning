@@ -1,0 +1,19 @@
+<h2>Select a continent:</h2>
+
+<div>
+  <select [formControl]="continentSelect">
+    <option></option>
+    <option *ngFor="let option of options">{{ option.continent }}</option>
+  </select>
+</div>
+<div>
+  <select *ngIf="selectedContinent" [formControl]="countrySelect">
+    <option></option>
+    <option *ngFor="let country of countries">
+      {{ country }}
+    </option>
+  </select>
+</div>
+
+<p>You selected continent: {{ selectedContinent }}</p>
+<p>You selected country: {{ selectedCountry }}</p>
